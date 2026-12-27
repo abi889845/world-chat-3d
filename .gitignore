@@ -10,3 +10,4 @@ public/cek.html
 *.zip
 *.7z
 .DS_Store
+data/
