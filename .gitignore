@@ -12,3 +12,4 @@ public/cek.html
 .DS_Store
 data/
 publish.json
+**/node_modules/
