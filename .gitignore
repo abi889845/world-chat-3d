@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+backup*/
+asst */
+public/cek.html
+*.log
+*.tmp
+*.bak
+*.zip
+*.7z
+.DS_Store

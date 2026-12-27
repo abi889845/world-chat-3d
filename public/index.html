@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>WORLD CHAT 3D</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/creator.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/dialog.css" />
+  <link rel="stylesheet" href="css/wardrobe.css" />
+  <link rel="stylesheet" href="css/travel.css" />
+  <link rel="stylesheet" href="css/achievements.css" />
+  <link rel="stylesheet" href="css/account.css" />
+  <link rel="stylesheet" href="css/audio.css" />
+</head>
+<body>
+
+  <!-- CHARACTER CREATOR -->
+  <div id="creator" class="creator-screen">
+    <canvas id="creator-canvas"></canvas>
+
+    <header class="creator-header">
+      <div class="brand">WORLD CHAT 3D</div>
+      <input type="text" id="creator-name" maxlength="20" placeholder="Nickname" value="Traveler" />
+    </header>
+
+    <div class="creator-hint">Seret untuk putar · Pinch/scroll untuk zoom</div>
+
+    <nav class="creator-tabs">
+      <button type="button" class="creator-tab active" data-panel="face">Wajah</button>
+      <button type="button" class="creator-tab" data-panel="clothes">Pakaian</button>
+      <button type="button" class="creator-tab" data-panel="accessories">Aksesori</button>
+      <button type="button" class="creator-tab" data-panel="anim">Animasi</button>
+      <button type="button" class="creator-tab" data-panel="settings">Masuk</button>
+    </nav>
+
+    <div class="creator-panels">
+      <div id="panel-face" class="creator-panel active">
+        <label>Gender
+          <select id="cfg-gender">
+            <option value="male">Laki-laki</option>
+            <option value="female">Perempuan</option>
+          </select>
+        </label>
+        <label>Kulit <input type="color" id="cfg-skin" value="#f0c4a0" /></label>
+        <label>Mata <input type="color" id="cfg-eye" value="#2a1a10" /></label>
+        <label>Gaya rambut
+          <select id="cfg-hair-style">
+            <option value="short">Pendek</option>
+            <option value="long_straight">Panjang lurus</option>
+            <option value="long_wavy">Panjang bergelombang</option>
+            <option value="ponytail">Ponytail</option>
+            <option value="anime">Anime</option>
+            <option value="bangs">Berponi</option>
+            <option value="spiky">Cepak / spiky</option>
+            <option value="bald">Botak</option>
+          </select>
+        </label>
+        <label>Warna rambut <input type="color" id="cfg-hair-color" value="#3b2a1a" /></label>
+      </div>
+
+      <div id="panel-clothes" class="creator-panel">
+        <label>Pakaian
+          <select id="cfg-clothing">
+            <option value="hoodie">Hoodie</option>
+            <option value="shirt">Kaos</option>
+            <option value="jacket">Jaket</option>
+            <option value="robe">Jubah</option>
+          </select>
+        </label>
+        <label>Celana <select id="cfg-pants"></select></label>
+        <label>Sepatu <select id="cfg-shoes"></select></label>
+        <label>Warna pakaian <input type="color" id="cfg-cloth-color" value="#4CAF50" /></label>
+        <label>Warna celana <input type="color" id="cfg-pants-color" value="#2c3e50" /></label>
+        <label>Warna sepatu <input type="color" id="cfg-shoe-color" value="#1a1a1a" /></label>
+      </div>
+
+      <div id="panel-accessories" class="creator-panel">
+        <label>Kepala
+          <select id="cfg-acc-head">
+            <option value="none">Tidak ada</option>
+            <option value="cap">Topi baseball</option>
+            <option value="beanie">Beanie</option>
+            <option value="fedora">Fedora</option>
+            <option value="crown">Mahkota</option>
+            <option value="wizard">Topi penyihir</option>
+            <option value="helmet">Helm</option>
+            <option value="headband">Headband</option>
+          </select>
+        </label>
+        <label>Warna kepala <input type="color" id="cfg-acc-color-head" value="#888888" /></label>
+        <label>Wajah
+          <select id="cfg-acc-face">
+            <option value="none">Tidak ada</option>
+            <option value="glasses_round">Kacamata bulat</option>
+            <option value="glasses_square">Kacamata kotak</option>
+            <option value="sunglasses">Sunglasses</option>
+            <option value="mask">Masker</option>
+            <option value="earring">Anting</option>
+          </select>
+        </label>
+        <label>Warna wajah <input type="color" id="cfg-acc-color-face" value="#888888" /></label>
+        <label>Tubuh
+          <select id="cfg-acc-body">
+            <option value="none">Tidak ada</option>
+            <option value="necklace">Kalung</option>
+            <option value="scarf">Syal</option>
+            <option value="tie">Dasi</option>
+            <option value="brooch">Bros</option>
+            <option value="satchel">Tas selempang</option>
+          </select>
+        </label>
+        <label>Warna tubuh <input type="color" id="cfg-acc-color-body" value="#888888" /></label>
+        <label>Punggung
+          <select id="cfg-acc-back">
+            <option value="none">Tidak ada</option>
+            <option value="backpack">Ransel</option>
+            <option value="wings">Sayap</option>
+            <option value="cape_deco">Aksesori dekoratif</option>
+          </select>
+        </label>
+        <label>Warna punggung <input type="color" id="cfg-acc-color-back" value="#888888" /></label>
+      </div>
+
+      <div id="panel-anim" class="creator-panel">
+        <div class="anim-btns">
+          <button type="button" data-anim="idle" class="active">Idle</button>
+          <button type="button" data-anim="walk">Walk</button>
+          <button type="button" data-anim="run">Run</button>
+          <button type="button" data-anim="jump">Jump</button>
+        </div>
+        <p class="panel-note">Animasi prosedural pada avatar modular. Jika avatar.glb + Mixamo tersedia, clip GLB dipakai di dunia.</p>
+      </div>
+
+      <div id="panel-settings" class="creator-panel">
+        <label>Kualitas
+          <select id="cfg-quality">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Room ID <input type="text" id="cfg-room" maxlength="24" value="main" /></label>
+        <div class="creator-actions">
+          <button type="button" id="btn-reset-char" class="btn ghost">Reset</button>
+          <button type="button" id="btn-save-char" class="btn secondary">Simpan</button>
+          <button type="button" id="btn-enter-world" class="btn primary">Masuk ke Dunia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME CANVAS -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="model-notice" class="model-notice hidden"></div>
+    <div id="conn-status" class="hud-top-left">● Connecting...</div>
+    <button type="button" id="btn-admin" class="hidden" title="Mode Admin">⚙ ADMIN</button>
+    <div id="premium-actions" class="hidden"><button type="button" id="btn-scythe">Sabit: di tangan</button></div>
+    <button type="button" id="btn-attack" class="hidden" title="Serang (F)">⚔️</button>
+    <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+    <button id="btn-players" class="hud-btn top-right" title="Pemain">👥</button>
+    <button id="btn-chat" class="hud-btn bottom-right" title="Chat">💬</button>
+    <button id="btn-jump" class="hud-btn bottom-right-3 touch-only" title="Lompat">⬆</button>
+    <button id="btn-run" class="hud-btn bottom-right-2 touch-only" title="Lari">🏃</button>
+
+    <div id="joystick-zone" class="touch-only">
+      <div id="joystick-base">
+        <div id="joystick-knob"></div>
+      </div>
+    </div>
+
+    <div id="camera-zone" class="touch-only"></div>
+
+    <div id="chat-panel" class="panel hidden">
+      <div id="chat-messages"></div>
+      <div id="chat-cooldown" class="chat-cooldown" aria-live="polite"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" maxlength="200" placeholder="Ketik pesan..." />
+        <button id="chat-send">Kirim</button>
+      </div>
+    </div>
+
+    <div id="players-panel" class="panel hidden">
+      <h3>Pemain Online</h3>
+      <ul id="players-list"></ul>
+      <button id="btn-close-players" class="btn small">Tutup</button>
+    </div>
+
+    <div id="name-tag-container"></div>
+  </div>
+
+  <!-- LOADING (single) -->
+  <div id="loading" class="screen hidden">
+    <div class="loading-card">Memuat dunia...</div>
+  </div>
+
+  <!-- ADMIN LOGIN -->
+  <div id="admin-login-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="admin-login-card">
+      <h2 id="admin-login-title">Mode Admin</h2>
+      <p>Masukkan kode akses untuk membuka panel admin.</p>
+      <input type="password" id="admin-code-input" maxlength="32" placeholder="Kode akses" autocomplete="off" />
+      <p id="admin-login-error" class="hidden"></p>
+      <div class="admin-login-actions">
+        <button type="button" id="admin-login-cancel" class="btn btn-cancel">Batal</button>
+        <button type="button" id="admin-login-submit" class="btn btn-enter">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="admin-panel" class="hidden">
+    <div class="admin-panel-header">
+      <h1>ADMIN CHARACTER</h1>
+      <button type="button" id="admin-btn-back">Kembali ke dunia</button>
+    </div>
+    <div class="admin-panel-body">
+      <section class="admin-section">
+        <h3>Daftar karakter</h3>
+        <div id="admin-char-list">
+          <div class="admin-list-empty">Belum ada karakter admin</div>
+        </div>
+      </section>
+      <section class="admin-section">
+        <h3>Preview</h3>
+        <div class="admin-preview">
+          <div id="admin-preview-empty">Belum ada karakter admin</div>
+          <div id="admin-preview-name"></div>
+          <div id="admin-preview-desc"></div>
+          <button type="button" id="admin-btn-use" class="hidden">Pilih karakter</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "./libs/three/build/three.module.js",
+      "three/addons/": "./libs/three/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    const tests = [
+      ['Three.js', () => import('three')],
+      ['SceneManager', () => import('./js/three/scene-manager.js')],
+      ['TerrainWorld', () => import('./js/world/terrain.js')],
+      ['AnimalSystem', () => import('./js/world/animals.js')],
+      ['RestAreaPOI', () => import('./js/world/poi-rest-area.js')],
+      ['CharacterController', () => import('./js/characters/character-controller.js')],
+      ['InputManager', () => import('./js/controls/input-manager.js')],
+      ['NetClient', () => import('./js/multiplayer/network.js')],
+      ['AdminMode', () => import('./js/admin/admin-mode.js')]
+    ];
+
+    async function diagnose() {
+      // akun harus dipilih SEBELUM modul game dimuat (modul membaca data akun saat dimuat)
+      try {
+        const { requireAccount } = await import('./js/account/auth-ui.js');
+        await requireAccount();
+      } catch (error) {
+        console.error('AKUN ERROR:', error);
+        alert('AKUN ERROR:\n\n' + (error.stack || error.message || String(error)));
+        return;
+      }
+      for (const [name, load] of tests) {
+        try {
+          await load();
+          console.log('MODULE OK:', name);
+        } catch (error) {
+          console.error('MODULE FAILED:', name, error);
+          alert('MODUL GAGAL: ' + name + '\n\n' + (error.stack || error.message || String(error)));
+          return;
+        }
+      }
+      try {
+        console.log('Semua dependency berhasil dimuat.');
+        await import('./js/main.js');
+      } catch (error) {
+        console.error('MAIN.JS ERROR:', error);
+        alert('MAIN.JS ERROR:\n\n' + (error.stack || error.message || String(error)));
+      }
+    }
+    diagnose();
+  </script>
+
+</body>
+</html>

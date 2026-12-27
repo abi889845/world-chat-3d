@@ -1,0 +1,206 @@
+/* Character Creator UI */
+.creator-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #12151e;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.creator-screen.hidden { display: none !important; }
+
+#creator-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  z-index: 0;
+}
+
+.creator-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: linear-gradient(180deg, rgba(10,12,20,0.85), transparent);
+  pointer-events: none;
+}
+.creator-header .brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e8ecff;
+  font-size: 0.95rem;
+}
+.creator-header input {
+  pointer-events: auto;
+  margin-left: auto;
+  max-width: 140px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.creator-hint {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.creator-tabs {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  padding: 8px 8px 0;
+  padding-bottom: 0;
+  background: linear-gradient(0deg, rgba(12,14,22,0.95) 70%, transparent);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.creator-tab {
+  flex: 1;
+  min-width: 64px;
+  border: none;
+  background: rgba(255,255,255,0.06);
+  color: #b8c0d8;
+  padding: 10px 8px;
+  border-radius: 12px 12px 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.creator-tab.active {
+  background: rgba(40,48,72,0.98);
+  color: #fff;
+}
+
+.creator-panels {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  margin-bottom: 0;
+  pointer-events: none;
+}
+.creator-panel {
+  display: none;
+  pointer-events: auto;
+  background: rgba(28,32,48,0.96);
+  margin: 0 8px;
+  margin-bottom: 42px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  max-height: 38vh;
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.creator-panel.active { display: block; }
+
+.creator-panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #c5cbe0;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.creator-panel select,
+.creator-panel input[type="text"] {
+  background: #1a1e2c;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 8px;
+  max-width: 55%;
+}
+.creator-panel input[type="color"] {
+  width: 42px;
+  height: 32px;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.anim-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.anim-btns button {
+  flex: 1;
+  min-width: 64px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #1a1e2c;
+  color: #ddd;
+  font-weight: 600;
+}
+.anim-btns button.active {
+  background: #3d6ef5;
+  border-color: #3d6ef5;
+  color: #fff;
+}
+.panel-note {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: #889;
+  line-height: 1.35;
+}
+
+.creator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  flex: 1;
+  min-width: 90px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn.primary { background: #3d6ef5; color: #fff; }
+.btn.secondary { background: #2ecc71; color: #0a1a10; }
+.btn.ghost { background: rgba(255,255,255,0.08); color: #ccc; }
+
+#loading.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10,12,18,0.85);
+}
+#loading.hidden { display: none !important; }
+.loading-card {
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 20px 28px;
+  background: rgba(30,34,50,0.95);
+  border-radius: 16px;
+}

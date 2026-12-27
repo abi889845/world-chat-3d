@@ -1,0 +1,569 @@
+/* WORLD CHAT 3D - Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a2a1a;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #e8f0e8;
+  touch-action: none;
+}
+
+input, textarea, select, button {
+  user-select: auto;
+  -webkit-user-select: auto;
+  touch-action: manipulation;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #1a3a2a 0%, #0d1f15 60%, #0a1520 100%);
+}
+
+.screen.hidden, .hidden {
+  display: none !important;
+}
+
+/* Lobby */
+.lobby-card {
+  background: rgba(20, 40, 30, 0.92);
+  border: 1px solid rgba(100, 180, 120, 0.25);
+  border-radius: 20px;
+  padding: 28px 24px;
+  width: min(420px, 92vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  background: linear-gradient(90deg, #7dffa0, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(100, 180, 120, 0.3);
+  background: rgba(0,0,0,0.35);
+  color: #e8f0e8;
+  font-size: 1rem;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #7dffa0;
+}
+
+.form-group small {
+  display: block;
+  font-size: 0.7rem;
+  opacity: 0.5;
+  margin-top: 4px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.color-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.color-btn.active {
+  border-color: #fff;
+  transform: scale(1.12);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: #fff;
+  margin-top: 8px;
+}
+
+.btn.primary:active {
+  transform: scale(0.97);
+}
+
+.btn.small {
+  padding: 8px 16px;
+  width: auto;
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.12);
+  color: #e8f0e8;
+  margin-top: 12px;
+}
+
+.hint {
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.5;
+  margin-top: 14px;
+}
+
+/* Loading */
+#loading {
+  background: #0d1f15;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(125, 255, 160, 0.2);
+  border-top-color: #7dffa0;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* HUD */
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#hud > * {
+  pointer-events: auto;
+}
+
+.hud-top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.8rem;
+  background: rgba(0,0,0,0.45);
+  padding: 6px 12px;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.hud-btn {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.hud-btn.top-right {
+  top: 12px;
+  right: 12px;
+}
+
+.hud-btn.bottom-right {
+  bottom: 24px;
+  right: 16px;
+}
+
+.hud-btn.bottom-right-2 {
+  bottom: 88px;
+  right: 16px;
+}
+
+.hud-btn.active {
+  background: rgba(76, 175, 80, 0.7);
+}
+
+/* Touch-only elements hidden by default on desktop */
+.touch-only {
+  display: none;
+}
+
+body.is-touch .touch-only {
+  display: block;
+}
+
+body.is-touch .hud-btn.bottom-right,
+body.is-touch .hud-btn.bottom-right-2 {
+  display: flex;
+}
+
+/* Joystick */
+#joystick-zone {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 45%;
+  height: 45%;
+  pointer-events: auto;
+}
+
+#joystick-base {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+#joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  pointer-events: none;
+}
+
+/* Camera drag zone (right side) */
+#camera-zone {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+/* Panels */
+.panel {
+  position: absolute;
+  background: rgba(15, 30, 22, 0.92);
+  border: 1px solid rgba(100, 180, 120, 0.3);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  padding: 14px;
+  max-height: 60vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#chat-panel {
+  bottom: 90px;
+  right: 16px;
+  width: min(340px, 85vw);
+  height: 280px;
+}
+
+#players-panel {
+  top: 70px;
+  right: 16px;
+  width: min(260px, 80vw);
+}
+
+#chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  padding-right: 4px;
+}
+
+.chat-line {
+  margin-bottom: 6px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.chat-line .from {
+  font-weight: 600;
+  color: #7dffa0;
+  margin-right: 6px;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(100, 180, 120, 0.3);
+  background: rgba(0,0,0,0.4);
+  color: #e8f0e8;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+#chat-send {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #4CAF50;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#players-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  margin-bottom: 8px;
+}
+
+#players-list li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.player-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Name tags rendered in 3D space via overlay if needed */
+#name-tag-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.name-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: rgba(0,0,0,0.55);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Desktop: hide touch UI completely */
+body:not(.is-touch) #joystick-zone,
+body:not(.is-touch) #camera-zone,
+body:not(.is-touch) #btn-run {
+  display: none !important;
+}
+
+/* Landscape small phones */
+@media (max-height: 420px) and (orientation: landscape) {
+  .lobby-card {
+    padding: 16px;
+    max-height: 96vh;
+  }
+  #joystick-base {
+    width: 90px;
+    height: 90px;
+    left: 16px;
+    bottom: 12px;
+  }
+  #joystick-knob {
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
+  }
+}
+
+
+/* Live chat feed top-left */
+.chat-feed {
+  position: absolute;
+  top: 44px;
+  left: 12px;
+  width: min(320px, 72vw);
+  max-height: 42vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.chat-feed-line {
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #f0f5f0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  animation: chatIn 0.25s ease-out;
+  max-width: 100%;
+}
+
+.chat-feed-line .from {
+  font-weight: 700;
+  color: #7dffa0;
+  margin-right: 6px;
+}
+
+.chat-feed-line.fade-out {
+  animation: chatOut 0.4s ease-in forwards;
+}
+
+@keyframes chatIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes chatOut {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+/* Ensure HUD buttons above camera zone */
+.hud-btn {
+  z-index: 20;
+}
+#chat-panel, #players-panel {
+  z-index: 25;
+  pointer-events: auto;
+}
+#chat-input {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+#btn-run {
+  z-index: 22;
+  touch-action: manipulation;
+}
+
+#chat-panel {
+  bottom: 100px;
+  right: 12px;
+  width: min(360px, 90vw);
+  height: 240px;
+  z-index: 30;
+}
+body.is-touch #chat-panel {
+  bottom: 100px;
+}
+#joystick-zone {
+  z-index: 15;
+}
+
+.model-notice {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  color: #ffe08a;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  z-index: 30;
+  max-width: 90vw;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hud-btn.bottom-right-3 {
+  bottom: 152px;
+  right: 16px;
+}
+body:not(.is-touch) #btn-jump {
+  display: none !important;
+}
+body.is-touch #btn-jump {
+  display: flex;
+}

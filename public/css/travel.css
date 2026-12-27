@@ -1,0 +1,16 @@
+.travel-panel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 60;
+  width: min(380px, calc(100vw - 20px)); max-height: calc(100vh - 20px); overflow-y: auto; touch-action: pan-y;
+  display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px;
+  background: rgba(15,30,22,.96); border: 1px solid rgba(100,180,120,.4);
+}
+.travel-panel.map { width: min(620px, calc(100vw - 20px), calc((100vh - 90px) * .8)); min-width: 260px; }
+.travel-head { display: flex; justify-content: space-between; align-items: center; color: #ffe08a; }
+.travel-close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; }
+.travel-map { width: 100%; height: auto; border-radius: 10px; flex: none; }
+.travel-dest { display: flex; align-items: center; gap: 12px; flex: none; padding: 10px; border: 2px solid; border-radius: 14px; background: rgba(255,255,255,.08); color: #e8f0e8; text-align: left; font-size: .88rem; }
+.travel-dest:disabled { opacity: .5; }
+.travel-icon { flex: none; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 24px; }
+.travel-toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); z-index: 55; width: max-content; max-width: 86vw; padding: 12px 16px; border-radius: 14px; background: rgba(15,30,22,.93); border: 1px solid #ffe08a; color: #ffe08a; font-size: .88rem; text-align: center; pointer-events: none !important; }
+.travel-fade { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; background: #071019; color: #fff; font-size: 1.1rem; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.travel-fade.on { opacity: 1; pointer-events: auto; }

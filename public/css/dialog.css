@@ -1,0 +1,31 @@
+/* Dialog NPC. Panel di bagian atas pada layar sentuh agar joystick tetap bebas. */
+.npc-prompt {
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 24;
+  padding: 12px 18px; border: 1px solid rgba(255,224,138,.6); border-radius: 999px;
+  background: rgba(15,30,22,.9); color: #ffe08a; font: 600 .9rem system-ui, sans-serif;
+  white-space: nowrap; cursor: pointer;
+}
+body.is-touch .npc-prompt { bottom: calc(200px + env(safe-area-inset-bottom)); }
+
+.npc-dialog {
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 45;
+  width: min(520px, calc(100vw - 24px)); max-height: 55vh; display: flex; flex-direction: column; gap: 10px;
+  padding: 14px; border-radius: 18px; border: 1px solid rgba(100,180,120,.4);
+  background: rgba(15,30,22,.94); box-shadow: 0 12px 40px rgba(0,0,0,.4);
+}
+body.is-touch .npc-dialog { bottom: auto; top: calc(124px + env(safe-area-inset-top)); max-height: calc(55vh - 130px); min-height: 170px; }
+.npc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.npc-who strong { display: block; color: #ffe08a; font-size: 1rem; }
+.npc-who small { opacity: .65; font-size: .72rem; }
+.npc-close { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; font-size: 1rem; cursor: pointer; }
+.npc-text { font-size: .92rem; line-height: 1.45; overflow-y: auto; min-height: 2.9em; flex: 0 1 auto; }
+.npc-actions { display: flex; flex-wrap: wrap; gap: 8px; overflow-y: auto; flex: 0 1 auto; min-height: 40px; touch-action: pan-y; }
+.npc-btn { padding: 10px 14px; border: 0; border-radius: 12px; background: rgba(255,255,255,.12); color: #e8f0e8; font-size: .85rem; cursor: pointer; }
+.npc-next { background: #3d8b40; margin-left: auto; }
+.npc-bye { background: transparent; border: 1px solid rgba(255,255,255,.2); }
+
+/* HP mode landscape: ruang di antara joystick dan tombol kanan */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.is-touch .npc-dialog { top: 8px; max-height: calc(100vh - 16px); min-height: 0; width: min(440px, calc(100vw - 340px)); min-width: 280px; }
+  body.is-touch .npc-prompt { bottom: 20px; }
+}

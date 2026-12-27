@@ -1,0 +1,20 @@
+.hud-btn.wardrobe-btn { top: 116px; right: 12px; }
+.wardrobe {
+  position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(340px, 46vw); z-index: 50;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 18px;
+  background: rgba(15,30,22,.95); border: 1px solid rgba(100,180,120,.4); overflow-y: auto; touch-action: pan-y;
+}
+@media (orientation: portrait) {
+  .wardrobe { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 40vh; }
+}
+.wardrobe button { border: 0; border-radius: 10px; background: rgba(255,255,255,.1); color: #e8f0e8; cursor: pointer; font-size: .8rem; padding: 9px 11px; }
+.wardrobe-head { display: flex; align-items: center; gap: 8px; }
+.wardrobe-head small { flex: 1; opacity: .65; }
+.wardrobe-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.wardrobe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
+.wardrobe button.active { background: #3d8b40; }
+.wardrobe button.locked { opacity: .5; }
+.wardrobe-hint { font-size: .75rem; color: #ffe08a; min-height: 1em; }
+.wardrobe-color { font-size: .8rem; display: flex; align-items: center; gap: 8px; }
+.wardrobe-color input { width: 48px; height: 32px; border: 0; background: none; }
+.wardrobe-dev { display: flex; gap: 6px; }
