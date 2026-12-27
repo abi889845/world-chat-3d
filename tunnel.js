@@ -24,7 +24,7 @@ async function publish(serverUrl) {
 const set = (u) => { if (u !== current) { current = u; queue = queue.then(() => publish(u)); } };
 
 function start() {
-  const p = spawn(bin, ['tunnel', '--protocol', 'quic', '--url', 'http://localhost:' + PORT]);
+  const p = spawn(bin, ['tunnel', '--protocol', 'http2', '--url', 'http://localhost:' + PORT]);
   const read = (d) => { process.stdout.write(d); const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m) set(m[0]); };
   p.stdout.on('data', read); p.stderr.on('data', read);
   p.on('error', (e) => console.error('cloudflared tidak bisa dijalankan:', e.message));

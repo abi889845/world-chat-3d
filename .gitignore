@@ -1,4 +1,4 @@
-node_modules/
+ node_modules/
 .env
 .env.*
 backup*/
@@ -11,3 +11,4 @@ public/cek.html
 *.7z
 .DS_Store
 data/
+publish.json
