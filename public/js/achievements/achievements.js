@@ -33,7 +33,7 @@ export class Achievements {
       secrets: d.secrets.length,
       npc: [...new Set(d.npcs)].filter((id) => this.npcIds.has(id)).length,
       items: this.dev ? 0 : inventory.unlocked.size,
-      set: this.dev ? 0 : COLLECTION.filter((id) => inventory.isOwned(id)).length
+      set: this.dev ? 0 : COLLECTION.filter((id) => inventory.isEarned(id)).length
     };
   }
 

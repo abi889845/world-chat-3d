@@ -60,7 +60,7 @@ export class InputManager {
     });
 
     this.canvas.addEventListener('click', () => {
-      if (!this.isTouch && !this.chatOpen && !this.playersOpen && !this.wardrobeOpen && !this.travelOpen && !this.achOpen) {
+      if (!this.isTouch && !this.chatOpen && !this.playersOpen && !this.wardrobeOpen && !this.shopOpen && !this.travelOpen && !this.achOpen) {
         this.canvas.requestPointerLock?.();
       }
     });
@@ -79,7 +79,7 @@ export class InputManager {
     window.addEventListener(
       'wheel',
       (e) => {
-        if (this.chatOpen || this.playersOpen || this.wardrobeOpen || this.travelOpen || this.achOpen) return;
+        if (this.chatOpen || this.playersOpen || this.wardrobeOpen || this.shopOpen || this.travelOpen || this.achOpen) return;
         this.zoomDelta += e.deltaY > 0 ? 1 : -1;
       },
       { passive: true }

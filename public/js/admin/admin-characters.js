@@ -17,6 +17,9 @@
 /** @type {Array<{id:string,name:string,description?:string,modelUrl:string,scale?:number,yOffset?:number}>} */
 export const ADMIN_CHARACTERS = [
   { id: 'reaper', name: 'Penuai Ungu', description: 'Karakter premium bersabit' },
+  { id: 'sekar', name: 'Sekar Bara', description: 'Penombak api berjubah batik' },
+  { id: 'penguasa', name: 'Sang Penguasa Elemen', description: 'Penguasa tujuh elemen bersayap' },
+  { id: 'yami', name: 'Yami Sakura', description: 'Pendekar katana hitam-pink (premium)' },
   { id: 'basic', name: 'Karakter basic', description: 'Kembali ke karaktermu' }
 ];
 

@@ -3,7 +3,7 @@ import { resolveServer } from '../network/server-config.js';
 import { onlineToken, store } from '../account/storage.js';
 const AV = ['🙂', '😎', '🦊', '🐱', '🐼', '🤖'];
 const h = (tag, parent, text, on) => { const n = document.createElement(tag); if (text) n.textContent = text; if (on) { n.onclick = on; n.type = 'button'; } parent?.appendChild(n); return n; };
-const CSS = '.soc-btn{position:absolute;right:10px;top:40%;z-index:30}.soc{position:absolute;right:8px;top:12%;width:min(300px,88vw);max-height:65%;overflow:auto;z-index:31;background:#101a30ee;color:#fff;border-radius:14px;padding:10px;font-size:13px;pointer-events:auto}.soc button{margin:2px;padding:5px 8px;border:0;border-radius:8px;background:#2f4d8a;color:#fff}.soc input{max-width:100%;padding:6px;border-radius:8px;border:0}.soc .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.soc img{width:32px;height:32px;border-radius:50%}.soc p{margin:4px 0;overflow-wrap:anywhere}';
+const CSS = '.soc-btn{position:absolute;right:10px;top:40%;z-index:30}.soc{position:absolute;right:8px;top:12%;width:min(300px,88vw);max-height:65%;overflow:auto;z-index:48;background:#101a30ee;color:#fff;border-radius:14px;padding:10px;font-size:13px;pointer-events:auto}.soc button{margin:2px;padding:5px 8px;border:0;border-radius:8px;background:#2f4d8a;color:#fff}.soc input{max-width:100%;padding:6px;border-radius:8px;border:0}.soc .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.soc img{width:32px;height:32px;border-radius:50%}.soc p{margin:4px 0;overflow-wrap:anywhere}';
 
 export function initSocial(hud, { url, name, mode }) {
   h('style', document.head, CSS);
@@ -13,7 +13,11 @@ export function initSocial(hud, { url, name, mode }) {
   for (const e of ['keydown', 'keyup', 'pointerdown', 'touchstart', 'wheel']) panel.addEventListener(e, (x) => x.stopPropagation());
   const key = mode === 'global' ? 'wc3d_social' : 'wc3d_social:' + url.replace(/[^\w.:-]/g, '');
   let ws, data, view = 'friends', target, found = [], chat = [], note = '';
-  const send = (m) => ws?.readyState === 1 && ws.send(JSON.stringify(m));
+  const send = (m) => ws?.readyState === 1 && (ws.send(JSON.stringify(m)), true);
+  // jangan bangun ulang panel saat jari/mouse masih menekan tombol: klik akan hilang
+  let holding = false, dirty = false;
+  panel.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) { holding = true; e.preventDefault(); } }, true);
+  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, () => { if (!holding) return; holding = false; setTimeout(() => dirty && render(), 60); });
   const connect = async () => {
     if (mode === 'global') url = (await resolveServer()).base || url;
     ws = new WebSocket(url.replace(/^http/, 'ws') + '/social');
@@ -43,6 +47,8 @@ export function initSocial(hud, { url, name, mode }) {
     const n = data ? data.incoming.length + data.friends.reduce((s, f) => s + f.unread, 0) : 0;
     open.textContent = n ? `👥 ${n}` : '👥';
     if (panel.hidden) return;
+    if (holding) { dirty = true; return; }
+    dirty = false;
     const old = panel.querySelector('input:not([type=file])'), draft = old?.value || '', focus = old && old === document.activeElement, was = panel.dataset.v;
     panel.textContent = ''; panel.dataset.v = view + target;
     for (const [v, l] of [['friends', 'Teman'], ['requests', `Permintaan${data?.incoming.length ? ` (${data.incoming.length})` : ''}`], ['find', 'Cari'], ['me', 'Saya']]) h('button', panel, l, () => go(v));
@@ -92,7 +98,7 @@ export function initSocial(hud, { url, name, mode }) {
       row(u);
       chat.forEach((c) => h('p', panel, `${c.f === target ? u.name : 'Saya'} [${new Date(c.at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}]: ${c.x}`));
       input = h('input', panel); input.maxLength = 300; input.placeholder = 'Pesan pribadi';
-      submit = () => { if (input.value.trim()) send({ t: 'dm', id: target, text: input.value }); input.value = ''; };
+      submit = () => { if (input.value.trim() && send({ t: 'dm', id: target, text: input.value })) input.value = ''; };
       h('button', panel, 'Kirim', submit);
       act(panel, 'Hapus percakapan', 'clear', target, 'Hapus percakapan dari akun ini?');
     }

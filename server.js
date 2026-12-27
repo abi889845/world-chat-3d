@@ -52,6 +52,8 @@ function serveStatic(req, res) {
   if (urlPath.includes('\0')) {
     res.writeHead(400); res.end('Bad request'); return;
   }
+  // WEB TEST: jangan pernah membaca alamat server produksi
+  if (process.env.WC3D_TEST && urlPath === '/global.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{}'); }
   if (urlPath === '/') urlPath = '/index.html';
   const filePath = path.normalize(path.join(PUBLIC, urlPath));
   if (!filePath.startsWith(PUBLIC + path.sep)) {
@@ -215,7 +217,9 @@ wss.on('connection', (ws, req) => {
         p.z = num(msg.z, p.z);
         p.rotY = num(msg.rotY, p.rotY);
         p.anim = ident(msg.anim, 'idle');
-        p.model = msg.model === 'reaper' ? 'reaper' : '';
+        p.model = ['reaper', 'sekar', 'penguasa', 'yami'].includes(msg.model) ? msg.model : '';
+        p.el = ['air', 'batu', 'api', 'alam', 'es', 'angin', 'petir'].includes(msg.el) ? msg.el : '';
+        p.gatk = num(msg.gatk, 0);
         p.atk = num(msg.atk, 0);
         const look = cleanLook(msg.look);
         if (look) {
@@ -228,7 +232,7 @@ wss.on('connection', (ws, req) => {
         broadcast(ws.roomId, {
           type: 'playerState',
           id: ws.playerId,
-          x: p.x, y: p.y, z: p.z, rotY: p.rotY, anim: p.anim, model: p.model, atk: p.atk, look
+          x: p.x, y: p.y, z: p.z, rotY: p.rotY, anim: p.anim, model: p.model, atk: p.atk, el: p.el, gatk: p.gatk, look
         }, ws);
         break;
       }

@@ -14,7 +14,19 @@ q('DELETE FROM sessions WHERE exp<?').run(Date.now());
 function backup() { try { snapshot(dir); } catch (e) { console.error('Backup gagal:', e.message); } }
 backup(); setInterval(backup, 6 * 3600e3).unref();
 console.log('Database akun:', dir);
+const shop = require('./shop-server')(db);
 const fails = new Map();
+
+// progres tidak pernah mundur: angka = terbesar, daftar = gabungan, tanggal selesai pertama dipertahankan
+function mergeAch(old, next) {
+  const out = { ...old, ...next };
+  for (const [k, v] of Object.entries(old)) {
+    if (typeof v === 'number') out[k] = Math.max(v, Number(next[k]) || 0);
+    else if (Array.isArray(v)) out[k] = [...new Set([...v, ...(Array.isArray(next[k]) ? next[k] : [])])];
+  }
+  out.done = { ...next.done, ...old.done };
+  return out;
+}
 
 function handle(req, res, url) {
   const send = (code, body) => {
@@ -52,13 +64,16 @@ function handle(req, res, url) {
       const me = user(token);
       if (!me) return send(401, { error: 'Sesi tidak valid, login ulang' });
       if (route === 'logout') { q('DELETE FROM sessions WHERE token=?').run(sha(token)); return send(200, {}); }
+      if (route === 'wallet') return send(200, shop.wallet(me.id));
+      if (route === 'wallet/beat' && req.method === 'POST') return send(200, shop.beat(me.id, b.idle));
+      if (route === 'wallet/buy' && req.method === 'POST') { const r = shop.buy(me.id, b.item); return send(r.error ? 409 : 200, r); }
       if (route !== 'data') return send(404, {});
       if (req.method === 'POST') {
         if (!/^wc3d[\w:.-]{0,60}$/.test(b.k) || typeof b.v !== 'string' && b.v !== null) return send(400, { error: 'Data ditolak' });
         let v = b.v;
         if (b.k === 'wc3d_achievements_v1' && v) { // yang sudah diraih tidak bisa ditimpa/dihapus
           const old = q('SELECT v FROM data WHERE uid=? AND k=?').get(me.id, b.k);
-          v = JSON.stringify({ ...JSON.parse(v), ...JSON.parse(old?.v || '{}') });
+          v = JSON.stringify(mergeAch(JSON.parse(old?.v || '{}'), JSON.parse(v)));
         }
         if (v === null) q('DELETE FROM data WHERE uid=? AND k=?').run(me.id, b.k);
         else q('INSERT OR REPLACE INTO data VALUES(?,?,?)').run(me.id, b.k, v);

@@ -25,6 +25,7 @@ class Inventory {
     this.store = localStore;
     this.unlocked = new Set(readLocal().filter((id) => byId.has(id)));
     this.listeners = new Set();
+    this.bought = new Set(); // pembelian dari server, tidak disimpan di klien
   }
 
   async useStore(store) {
@@ -37,12 +38,15 @@ class Inventory {
   find(category, value) { return byId.get(`${category}_${value}`) || null; }
   list(category) { return ITEMS.filter((i) => !category || i.category === category); }
 
-  isOwned(id) { return !!byId.get(id)?.starter || this.unlocked.has(id); }
+  isOwned(id) { return this.isEarned(id) || this.bought.has(id); }
+  /** tanpa barang belian, agar membeli tidak menyelesaikan achievement koleksi */
+  isEarned(id) { return !!byId.get(id)?.starter || this.unlocked.has(id); }
+  setBought(ids) { if (ids.length === this.bought.size && ids.every((i) => this.bought.has(i))) return; this.bought = new Set(ids.filter((i) => byId.has(i))); this._emit(); }
   ownedCount() { return ITEMS.filter((i) => this.isOwned(i.id)).length; }
 
   /** true hanya jika item baru saja dibuka (hadiah tidak diberikan dua kali) */
   unlock(id) {
-    if (!byId.has(id) || this.isOwned(id)) return false;
+    if (!byId.has(id) || this.isEarned(id)) return false;
     this.unlocked.add(id);
     this._commit();
     return true;

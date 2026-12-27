@@ -567,3 +567,12 @@ body:not(.is-touch) #btn-jump {
 body.is-touch #btn-jump {
   display: flex;
 }
+
+/* Chat harus selalu di atas tombol HUD lain (👥, ⚔️, kamera) */
+#chat-panel { z-index: 47; }
+#chat-messages { min-height: 0; }
+.chat-input-row { flex: none; }
+#chat-input { min-width: 0; }
+@media (max-height: 520px) {
+  body #chat-panel { bottom: 8px; right: 76px; width: min(360px, calc(100% - 88px)); height: min(240px, calc(100% - 16px)); max-height: none; }
+}

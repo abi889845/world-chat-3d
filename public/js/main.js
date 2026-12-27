@@ -12,6 +12,9 @@ import { InputManager } from './controls/input-manager.js';
 import { NetClient } from './multiplayer/network.js';
 import { resolveServer } from './network/server-config.js';
 import { CharacterCreator, toSpawnOptions, loadConfig, saveConfig } from './creator/character-creator.js';
+import { GuardianSystem } from './admin/guardians.js';
+import { setupShops } from './shop/shops.js';
+import { loadWallet } from './shop/wallet.js';
 import { Wardrobe } from './inventory/wardrobe.js';
 import { inventory } from './inventory/inventory.js';
 import { AdminMode } from './admin/admin-mode.js';
@@ -45,6 +48,7 @@ const MAX_CHAT_FEED = 20;
 let chatFeedItems = [];
 
 let npcSystem;
+let shops, guardians;
 let regions, travel, achievements, adaptResolution;
 let sceneMgr, terrain, animals, restArea, localPlayer, input, net;
 let remotePlayers = new Map();
@@ -224,6 +228,7 @@ async function initWorld(opts) {
   adaptResolution = quality === 'high' ? () => {} : createAdaptiveResolution(sceneMgr.renderer);
 
   net = new NetClient();
+  await loadWallet(); // barang belian harus dikenal sebelum tampilan disaring
   let wardrobeCfg = inventory.sanitize(loadConfig());
   new Wardrobe({
     hud,
@@ -239,6 +244,8 @@ async function initWorld(opts) {
     }
   });
   achievements = setupAchievements({ scene: sceneMgr.scene, hud, input, npcIds: npcSystem.entries.map((e) => e.data.id) });
+  shops = setupShops({ scene: sceneMgr.scene, hud, input });
+  guardians = new GuardianSystem(sceneMgr.scene);
   audio.attach(animals);
   addHudButton(hud);
   net.onWelcome = () => {
@@ -270,6 +277,8 @@ async function initWorld(opts) {
     if (rp) rp.setNetworkState(msg.x, msg.y, msg.z, msg.rotY, msg.anim);
     if (rp) {
       rp.setModel(msg.model || '');
+      rp.el = msg.el || '';
+      rp.gatk = msg.gatk || 0;
       if (rp.seenAtk !== undefined && msg.atk > rp.seenAtk) rp.root?.userData.attack?.();
       rp.seenAtk = msg.atk;
     }
@@ -318,10 +327,13 @@ async function initWorld(opts) {
   if (!adminMode) {
     adminMode = new AdminMode({
       onSelectCharacter: (entry) => {
-        const model = entry.id === 'reaper' ? 'reaper' : '';
+        const model = ['reaper', 'sekar', 'penguasa', 'yami'].includes(entry.id) ? entry.id : '';
         localPlayer.setModel(model);
         document.getElementById('premium-actions').classList.toggle('hidden', !model);
         document.getElementById('btn-attack').classList.toggle('hidden', !model);
+        const special = document.getElementById('btn-scythe');
+        special.classList.toggle('hidden', !['reaper', 'penguasa', 'yami'].includes(model));
+        special.textContent = ['penguasa', 'yami'].includes(model) ? 'Terbang' : 'Sabit: di tangan';
       }
     });
   }
@@ -334,6 +346,10 @@ async function initWorld(opts) {
   let scytheMode = 0;
   const btnScythe = document.getElementById('btn-scythe');
   btnScythe.addEventListener('click', () => {
+    if (localPlayer.root.userData.toggleFly) { // pose melayang bawaan karakter (hanya tampilan)
+      btnScythe.textContent = localPlayer.root.userData.toggleFly() ? 'Mendarat' : 'Terbang';
+      return;
+    }
     scytheMode = (scytheMode + 1) % 3;
     localPlayer.root.userData.setScythe?.(scytheMode);
     btnScythe.textContent = 'Sabit: ' + ['di tangan', 'di punggung', 'dilepas'][scytheMode];
@@ -341,7 +357,7 @@ async function initWorld(opts) {
   const slash = () => {
     if (!localPlayer.attack()) return;
     scytheMode = 0;
-    btnScythe.textContent = 'Sabit: di tangan';
+    if (!localPlayer.root.userData.toggleFly) btnScythe.textContent = 'Sabit: di tangan';
   };
   document.getElementById('btn-attack').addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -413,7 +429,10 @@ function setupHUD() {
     playersPanel?.classList.add('hidden');
     if (input) input.playersOpen = false;
   });
-  document.getElementById('chat-send')?.addEventListener('click', sendChat);
+  const send = document.getElementById('chat-send');
+  // fokus tetap di kolom ketik: keyboard HP tidak menutup dan menggeser tombol sebelum klik terjadi
+  send?.addEventListener('pointerdown', (e) => e.preventDefault());
+  send?.addEventListener('click', sendChat);
   chatInput?.addEventListener('keydown', (e) => {
     if (e.code === 'Enter') {
       e.preventDefault();
@@ -654,6 +673,7 @@ function loop() {
   audio.update(dt, localPlayer, cameraRig.yaw, travel.busy);
   npcSystem.update(dt, localPlayer.position);
   travel.update(dt);
+  shops.update(localPlayer.position);
   achievements.update(dt, localPlayer.position, !travel.busy && !!(input.moveX || input.moveZ));
   updateCamera(dt);
 
@@ -662,7 +682,8 @@ function loop() {
   }
   for (const rp of remotePlayers.values()) rp.updateRemote(dt);
 
-  net.sendState(localPlayer.getSyncState());
+  guardians.update(dt, localPlayer, remotePlayers);
+  net.sendState({ ...localPlayer.getSyncState(), ...guardians.netState() });
   sceneMgr.render();
   adaptResolution();
   requestAnimationFrame(loop);
