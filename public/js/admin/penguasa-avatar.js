@@ -75,20 +75,35 @@ for(const s of [-1,1]){const X=128+s*48;
  line('#6d6276',1.5,X-s*15,139,X,141,X+s*16,135);line('#2a2230',3.2,X-s*21,108,X+s*3,101,X+s*26,99)}
 line('#b97a72',2,128,154,131,160,126,162);
 line('#a8485c',3.5,114,191,128,192,142,191);line('#d8808c',2.5,120,197,128,201,136,197);
-// topeng karnaval putih-emas-merah
+// topeng putih retak hitam, berhidung dan berbibir timbul, logo A di dahi
 const mc=document.createElement('canvas');mc.width=mc.height=1024;const m=mc.getContext('2d');m.scale(2,2);
 const path=(d,fill,stroke,w=5)=>{m.beginPath();m.moveTo(d[0],d[1]);for(let i=2;i<d.length;i+=4)m.quadraticCurveTo(d[i],d[i+1],d[i+2],d[i+3]);if(fill){m.fillStyle=fill;m.fill()}if(stroke){m.strokeStyle=stroke;m.lineWidth=w;m.stroke()}};
-path([96,110,170,30,256,55,342,30,416,110,450,300,350,420,300,490,256,492,212,490,162,420,62,300,96,110],'#f7f5f2','#c8962e',9);
-for(const s of [-1,1]){const X=256+s*74;
- path([256,205,256+s*40,150,X+s*30,185,X+s*85,160,X+s*78,215,X+s*70,285,X,278,256+s*30,268,256,205],'#d9a93c','#8a6418',3);
- path([256+s*165,190,256+s*150,330,256+s*75,420],null,'#d9a93c',11);
- m.globalCompositeOperation='destination-out';path([X-s*38,240,X,205,X+s*44,226,X+s*8,262,X-s*38,240],'#000');m.globalCompositeOperation='source-over';
- path([X-s*38,240,X,205,X+s*44,226,X+s*8,262,X-s*38,240],null,'#b4852a',5)}
-path([256,62,292,140,256,230,220,140,256,62],'#c3121f','#e0b24a',9);path([256,105,272,145,256,190,240,145,256,105],'#fff');
-path([256,235,252,290,240,310,256,320,272,310],null,'#cfc8c4',4);
-path([214,362,235,338,256,352,277,338,298,362,256,400,214,362],'#c5101e');path([214,362,256,368,298,362],null,'#7d0812',3);
+const sv=m.createLinearGradient(90,60,420,480);sv.addColorStop(0,'#fbfbfd');sv.addColorStop(.6,'#e4e6ec');sv.addColorStop(1,'#c3c7d1');
+path([96,110,170,30,256,55,342,30,416,110,450,300,350,420,300,490,256,492,212,490,162,420,62,300,96,110],sv,'#aeb3bf',6);
+const ink='#0c0b10';
+// rongga mata
+for(const s of [-1,1]){const X=256+s*68;path([X-s*38,238,X-s*5,198,X+s*42,212,X+s*25,262,X-s*38,238],ink)}
+// retakan: garis meruncing
+const crack=(pts,w)=>{for(let i=1;i<pts.length;i++){m.strokeStyle=ink;m.lineCap='round';m.lineWidth=Math.max(1.5,w*(1-(i-1)/(pts.length-1)));m.beginPath();m.moveTo(...pts[i-1]);m.lineTo(...pts[i]);m.stroke()}};
+crack([[105,135],[138,162],[132,183],[165,196],[190,214]],15);crack([[138,162],[168,140],[176,112]],7);
+crack([[194,252],[180,282],[196,305],[172,338],[183,372],[168,402]],14);crack([[180,282],[145,292],[126,318]],8);crack([[172,338],[206,352],[218,372]],7);
+crack([[408,292],[368,305],[376,330],[336,345],[344,372],[306,388]],17);crack([[368,305],[350,274],[356,250]],8);crack([[336,345],[300,322],[292,300]],7);crack([[344,372],[370,398],[362,420]],8);
+// bibir
+path([216,378,236,362,256,372,276,362,296,378,256,384,216,378],'#8d909b');path([216,378,256,412,296,378,256,388,216,378],'#a6a9b3');path([216,378,256,386,296,378],null,ink,4);
+// lubang hidung
+for(const s of [-1,1]){m.fillStyle='#55565f';m.beginPath();m.ellipse(256+s*13,322,6,3.5,s*.4,0,6.283);m.fill()}
+// logo A
+m.fillStyle='#2b3142';m.beginPath();[[256,100],[268,100],[296,178],[279,178],[273,161],[239,161],[233,178],[216,178],[244,100]].forEach(([X,Y],i)=>i?m.lineTo(X,Y):m.moveTo(X,Y));m.closePath();
+m.moveTo(256,117);m.lineTo(245,148);m.lineTo(267,148);m.closePath();m.fill('evenodd');
+// bentuk timbul: hidung, bibir, alis, rongga mata
+const mg=new T.SphereGeometry(.128,128,128,.37,2.4,.55,2.2);
+{const p=mg.attributes.position,uv=mg.attributes.uv,G=(x,y,cx,cy,rx,ry)=>Math.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2));
+ for(let i=0;i<p.count;i++){const X=uv.getX(i)*512,Y=(1-uv.getY(i))*512;
+  const nt=Math.min(1,Math.max(0,(Y-205)/105)),nose=Math.exp(-(((X-256)/(10+13*nt))**2))*nt*(Y<310?1:Math.exp(-(((Y-310)/13)**2)));
+  const h=nose*.022+G(X,Y,256,378,32,14)*.007+G(X,Y,256,446,34,20)*.004+(G(X,Y,192,197,44,13)+G(X,Y,320,197,44,13))*.005-(G(X,Y,188,233,34,24)+G(X,Y,324,233,34,24))*.008;
+  const k=1+h/.128;p.setXYZ(i,p.getX(i)*k,p.getY(i)*k,p.getZ(i)*k)}}
 const mt=new T.CanvasTexture(mc);mt.colorSpace=T.SRGBColorSpace;
-add(head,chin(new T.SphereGeometry(.128,72,72,.37,2.4,.55,2.2),.128),new T.MeshStandardMaterial({map:mt,emissiveMap:mt,emissive:0x222222,alphaTest:.5,roughness:.3,metalness:.15,side:T.DoubleSide})).scale.set(.95,1.05,.97);
+const mask=add(head,chin(mg,.128),new T.MeshStandardMaterial({map:mt,emissiveMap:mt,emissive:0x222222,alphaTest:.5,roughness:.35,metalness:.15,side:T.DoubleSide}));mask.scale.set(.97,1.06,.99);mask.position.set(0,-.003,.034); // renggang dari wajah
 // bulu dan daun di sisi topeng
 const feather=(x,y,z,rot,len,w,col)=>{const sh=new T.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(w,len*.45,0,len);sh.quadraticCurveTo(-w,len*.4,0,0);
  const g=grp(head,'',x,y,z);g.rotation.set(0,-.25*Math.sign(-x),rot);add(g,new T.ShapeGeometry(sh,16),mat(col,.55,0,col===0xc3121f?0x300006:0x222222));box(g,.003,len*.85,.003,gold,0,len*.45,.002)};
@@ -106,10 +121,9 @@ const lock=(p,pts,r,flat=.4)=>{const c=new T.CatmullRomCurve3(pts.map(v=>new T.V
  for(let i=0;i<a.count;i++){const u=Math.floor(i/9)/32,q=c.getPointAt(u),k=Math.min(1,.45+u*3)*(1-Math.pow(u,2.2)*.96);
   a.setXYZ(i,q.x+(a.getX(i)-q.x)*k,q.y+(a.getY(i)-q.y)*k,q.z+(a.getZ(i)-q.z)*k*flat)}
  g.computeVertexNormals();return add(p,g,hair)};
-// poni menyilang
-[[[.02,.13,.06],[-.04,.08,.135],[-.085,.01,.13],[-.12,-.08,.09],.036],[[.02,.135,.06],[-.005,.075,.142],[-.015,.015,.14],[.012,-.045,.128],.021],
- [[.01,.13,.06],[.05,.085,.138],[.055,.025,.136],[.035,-.015,.128],.022],[[.03,.13,.05],[.09,.075,.115],[.11,0,.105],[.125,-.09,.085],.034]].forEach(([a,b,c,d,r])=>lock(head,[a,b,c,d],r,.3));
-lock(head,[[.015,.138,.06],[.055,.075,.145],[.07,0,.14],[.098,-.085,.115]],.025,.25);
+// poni dibelah ke samping supaya logo topeng terlihat
+[-1,1].forEach(s=>{lock(head,[[s*.008,.138,.06],[s*.055,.105,.13],[s*.102,.045,.115],[s*.128,-.075,.09]],.03,.3);
+ lock(head,[[s*.012,.135,.05],[s*.08,.095,.105],[s*.118,.01,.085],[s*.13,-.1,.065]],.028,.3)});
 // untaian depan bahu
 [-1,1].forEach(s=>{lock(head,[[s*.085,.09,.02],[s*.13,-.04,.07],[s*.12,-.2,.12],[s*.15,-.36,.17],[s*.12,-.55,.16]],.032);
  lock(head,[[s*.1,.07,-.02],[s*.145,-.1,.02],[s*.19,-.28,.08],[s*.17,-.46,.1],[s*.25,-.68,.06]],.024)});

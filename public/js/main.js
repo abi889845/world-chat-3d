@@ -279,7 +279,7 @@ async function initWorld(opts) {
       rp.setModel(msg.model || '');
       rp.el = msg.el || '';
       rp.gatk = msg.gatk || 0;
-      if (rp.seenAtk !== undefined && msg.atk > rp.seenAtk) rp.root?.userData.attack?.();
+      if (rp.seenAtk !== undefined && msg.atk > rp.seenAtk) rp.root?.userData.attack?.(rp.model === 'mawar' ? (msg.atk % 2 ? 'gun' : 'sword') : undefined);
       rp.seenAtk = msg.atk;
     }
   };
@@ -327,13 +327,14 @@ async function initWorld(opts) {
   if (!adminMode) {
     adminMode = new AdminMode({
       onSelectCharacter: (entry) => {
-        const model = ['reaper', 'sekar', 'penguasa', 'yami'].includes(entry.id) ? entry.id : '';
+        const model = ['reaper', 'sekar', 'penguasa', 'yami', 'mawar'].includes(entry.id) ? entry.id : '';
         localPlayer.setModel(model);
+        dispatchEvent(new Event('wc3d:model'));
         document.getElementById('premium-actions').classList.toggle('hidden', !model);
         document.getElementById('btn-attack').classList.toggle('hidden', !model);
         const special = document.getElementById('btn-scythe');
-        special.classList.toggle('hidden', !['reaper', 'penguasa', 'yami'].includes(model));
-        special.textContent = ['penguasa', 'yami'].includes(model) ? 'Terbang' : 'Sabit: di tangan';
+        special.classList.toggle('hidden', !['reaper', 'penguasa', 'yami', 'mawar'].includes(model));
+        special.textContent = ['penguasa', 'yami', 'mawar'].includes(model) ? 'Terbang' : 'Sabit: di tangan';
       }
     });
   }
@@ -354,8 +355,8 @@ async function initWorld(opts) {
     localPlayer.root.userData.setScythe?.(scytheMode);
     btnScythe.textContent = 'Sabit: ' + ['di tangan', 'di punggung', 'dilepas'][scytheMode];
   });
-  const slash = () => {
-    if (!localPlayer.attack()) return;
+  const slash = (kind) => {
+    if (!localPlayer.attack(kind)) return;
     scytheMode = 0;
     if (!localPlayer.root.userData.toggleFly) btnScythe.textContent = 'Sabit: di tangan';
   };
@@ -364,6 +365,17 @@ async function initWorld(opts) {
     e.stopPropagation();
     slash();
   });
+  // Mawar Kelam: tombol jurus terpisah (tombol 1 / 2 di PC)
+  const mawarSkills = [['sword', '🗡️ Pedang', 'Digit1'], ['gun', '🔫 Shotgun', 'Digit2']].map(([kind, label, key]) => {
+    const b = document.getElementById('premium-actions').appendChild(document.createElement('button'));
+    b.type = 'button'; b.textContent = label; b.style.touchAction = 'none';
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); slash(kind); });
+    window.addEventListener('keydown', (e) => { if (e.code === key && !e.repeat && !input.chatOpen && localPlayer.model === 'mawar') slash(kind); });
+    return b;
+  });
+  const showMawarSkills = () => mawarSkills.forEach((b) => { b.style.display = localPlayer.model === 'mawar' ? '' : 'none'; });
+  showMawarSkills();
+  addEventListener('wc3d:model', showMawarSkills);
   window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyF' && !input.chatOpen) slash();
   });

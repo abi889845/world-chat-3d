@@ -1,4 +1,5 @@
 /** Wardrobe di dalam dunia: ganti kosmetik tanpa memuat ulang */
+import { thumb } from '../creator/accessory-preview.js';
 import { CATEGORIES } from './item-catalog.js';
 import { inventory } from './inventory.js';
 
@@ -88,6 +89,8 @@ export class Wardrobe {
     for (const item of options) {
       const locked = !!item.id && !inventory.isOwned(item.id);
       const b = el('button', 'wardrobe-item', this.grid, (locked ? '🔒 ' : '') + item.name);
+      const src = cat.slot && item.value !== 'none' ? thumb(item.value) : '';
+      if (src) { const i = el('img', '', null); i.src = src; i.alt = item.name; i.style.cssText = 'display:block;width:64px;height:64px;margin:0 auto;background:#e9eef8;border-radius:8px'; b.prepend(i); }
       if (item.value === current) b.classList.add('active');
       if (locked) b.classList.add('locked');
       b.setAttribute('aria-pressed', String(item.value === current));

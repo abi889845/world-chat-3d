@@ -1,3 +1,4 @@
+import { setWorldTime } from '../world/day-night.js';
 /**
  * WebSocket multiplayer client (preserved from v1)
  */
@@ -52,6 +53,7 @@ export class NetClient {
 
       switch (msg.type) {
         case 'welcome':
+          setWorldTime(msg.now);
           this.id = msg.id;
           this.players.clear();
           for (const p of msg.players) {

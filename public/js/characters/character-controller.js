@@ -5,6 +5,7 @@ import { makeNameTag } from '../world/name-tag.js';
 import { buildReaper } from '../admin/reaper-avatar.js';
 import { buildSekar } from '../admin/sekar-avatar.js';
 import { buildPenguasa } from '../admin/penguasa-avatar.js';
+import { buildMawar } from '../admin/mawar-avatar.js';
 import { buildYami } from '../admin/yami-avatar.js';
 import * as THREE from 'three';
 import { loadPlayerAvatar } from './character-loader.js';
@@ -89,18 +90,23 @@ export class CharacterController {
     return this;
   }
 
-  attack() {
-    if (!this.model || performance.now() - (this._lastAtk || 0) < ({ sekar: 1800, penguasa: 3000, yami: 2100 }[this.model] || 650)) return false;
+  attack(kind) {
+    if (!this.model || performance.now() - (this._lastAtk || 0) < ({ sekar: 1800, penguasa: 3000, yami: 2100, mawar: 1700 }[this.model] || 650)) return false;
     this._lastAtk = performance.now();
-    this.atkCount = (this.atkCount || 0) + 1;
-    this.root.userData.attack?.();
+    let n = (this.atkCount || 0) + 1;
+    if (this.model === 'mawar') { // ganjil = shotgun, genap = pedang (agar pemain lain melihat jurus yang sama)
+      if (kind && (n % 2 === 1) !== (kind === 'gun')) n++;
+      kind = n % 2 ? 'gun' : 'sword';
+    }
+    this.atkCount = n;
+    this.root.userData.attack?.(kind);
     return true;
   }
 
   async setModel(model) {
     if (!this.ready || (this.model || '') === model) return;
     this.model = model;
-    const build = { reaper: buildReaper, sekar: buildSekar, penguasa: buildPenguasa, yami: buildYami }[model];
+    const build = { reaper: buildReaper, sekar: buildSekar, penguasa: buildPenguasa, yami: buildYami, mawar: buildMawar }[model];
     const result = build
       ? { root: build(), mixer: null, clips: {}, isPlaceholder: true }
       : await loadPlayerAvatar({ ...this.options, color: this.color, clothingColor: this.options.clothingColor || this.color });

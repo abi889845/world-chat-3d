@@ -48,7 +48,7 @@ export function createAccessory(id, colorHex) {
     case 'helmet':
       return tintAccessory(headHelmet(), colorHex);
     case 'headband':
-      return tintAccessory(headBand(), colorHex);
+      return tintAccessory(shift(headBand(), 'y', -0.09), colorHex);
     // FACE
     case 'glasses_round':
       return tintAccessory(glassesRound(), colorHex);
@@ -68,7 +68,7 @@ export function createAccessory(id, colorHex) {
     case 'tie':
       return tintAccessory(tie(), colorHex);
     case 'brooch':
-      return tintAccessory(brooch(), colorHex);
+      return tintAccessory(shift(brooch(), 'z', 0.09), colorHex);
     case 'satchel':
       return tintAccessory(satchel(), colorHex);
     // BACK
@@ -77,7 +77,7 @@ export function createAccessory(id, colorHex) {
     case 'wings':
       return tintAccessory(wings(), colorHex);
     case 'cape_deco':
-      return tintAccessory(capeDeco(), colorHex);
+      return tintAccessory(shift(capeDeco(), 'z', -0.08), colorHex);
     default:
       return createExtraAccessory(id, colorHex);
   }
@@ -201,21 +201,26 @@ function faceMask() {
   return g;
 }
 
+// koordinat socket_face: telinga ada di x ±0.2, 0.2 di belakang socket
 function earring() {
   const g = new THREE.Group();
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.006, 6, 12), mat('#ffd700', { m: 0.8, r: 0.25 }));
-  ring.position.set(-0.2, -0.05, 0.05);
-  g.add(ring);
+  for (const x of [-0.205, 0.205]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.006, 6, 12), mat('#ffd700', { m: 0.8, r: 0.25 }));
+    ring.position.set(x, -0.045, -0.2);
+    ring.rotation.y = Math.PI / 2;
+    g.add(ring);
+  }
   return g;
 }
 
+// koordinat socket_body (skala 0.85): pusat leher ada di y 0.094, z -0.082
 function necklace() {
   const g = new THREE.Group();
-  const chain = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.012, 8, 20), mat('#c0c0c0', { m: 0.6 }));
-  chain.rotation.x = 0.9;
-  chain.position.y = -0.05;
-  const pend = new THREE.Mesh(new THREE.OctahedronGeometry(0.04), mat('#ffd700', { m: 0.7 }));
-  pend.position.set(0, -0.16, 0.08);
+  const chain = new THREE.Mesh(new THREE.TorusGeometry(0.076, 0.009, 8, 28), mat('#c0c0c0', { m: 0.6 }));
+  chain.rotation.x = Math.PI / 2 + 0.25;
+  chain.position.set(0, 0.09, -0.082);
+  const pend = new THREE.Mesh(new THREE.OctahedronGeometry(0.024), mat('#ffd700', { m: 0.7 }));
+  pend.position.set(0, 0.05, 0.002);
   g.add(chain, pend);
   return g;
 }
@@ -237,6 +242,7 @@ function tie() {
   blade.position.y = -0.16;
   blade.rotation.x = Math.PI;
   g.add(knot, blade);
+  for (const c of g.children) c.position.z += 0.08; // di depan badan
   return g;
 }
 
@@ -321,7 +327,14 @@ function capeDeco() {
     new THREE.PlaneGeometry(0.5, 0.7),
     mat('#9b59b6', { r: 0.8, side: THREE.DoubleSide })
   );
+  c.material.side = THREE.DoubleSide; // agar terlihat dari belakang
   c.position.set(0, -0.15, -0.05);
   g.add(c);
+  return g;
+}
+
+// geser isi grup, bukan grupnya, agar tetap benar di dalam socket
+function shift(g, axis, v) {
+  for (const c of g.children) c.position[axis] += v;
   return g;
 }

@@ -3,6 +3,7 @@
  */
 
 import * as THREE from 'three';
+import { createDayNight } from '../world/day-night.js';
 
 export class SceneManager {
   constructor(canvas, quality = 'medium') {
@@ -84,6 +85,7 @@ export class SceneManager {
   }
 
   render() {
+    (this.dayNight ||= createDayNight(this))();
     this.renderer.render(this.scene, this.camera);
   }
 

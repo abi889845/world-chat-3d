@@ -20,6 +20,7 @@ export const ADMIN_CHARACTERS = [
   { id: 'sekar', name: 'Sekar Bara', description: 'Penombak api berjubah batik' },
   { id: 'penguasa', name: 'Sang Penguasa Elemen', description: 'Penguasa tujuh elemen bersayap' },
   { id: 'yami', name: 'Yami Sakura', description: 'Pendekar katana hitam-pink (premium)' },
+  { id: 'mawar', name: 'Mawar Kelam', description: 'Gothic lolita: dua pedang dan shotgun' },
   { id: 'basic', name: 'Karakter basic', description: 'Kembali ke karaktermu' }
 ];
 

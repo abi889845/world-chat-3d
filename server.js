@@ -197,6 +197,7 @@ wss.on('connection', (ws, req) => {
 
         ws.send(JSON.stringify({
           type: 'welcome',
+          now: Date.now(), // waktu dunia untuk siang-malam
           id: playerId,
           players: Array.from(room.players.values(), ({ lastChat, lastText, lastReject, ...pub }) => pub),
           chat: room.chat.slice(-40)
@@ -217,7 +218,7 @@ wss.on('connection', (ws, req) => {
         p.z = num(msg.z, p.z);
         p.rotY = num(msg.rotY, p.rotY);
         p.anim = ident(msg.anim, 'idle');
-        p.model = ['reaper', 'sekar', 'penguasa', 'yami'].includes(msg.model) ? msg.model : '';
+        p.model = ['reaper', 'sekar', 'penguasa', 'yami', 'mawar'].includes(msg.model) ? msg.model : '';
         p.el = ['air', 'batu', 'api', 'alam', 'es', 'angin', 'petir'].includes(msg.el) ? msg.el : '';
         p.gatk = num(msg.gatk, 0);
         p.atk = num(msg.atk, 0);

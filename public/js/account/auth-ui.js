@@ -12,6 +12,8 @@ function el(tag, className, parent, text) {
   return n;
 }
 
+import './auth-polish.js';
+
 export async function requireAccount() {
   let account = null;
   try { account = sessionAccount(); } catch (err) { console.error(err); }
